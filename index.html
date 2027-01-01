@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>English Mastery Pro v10 | 3D Light Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-a: #e0f2fe;
+        --bg-b: #f0f9ff;
+        --bg-c: #ede9fe;
+        --surface: rgba(255, 255, 255, 0.74);
+        --card: rgba(255, 255, 255, 0.88);
+        --text: #0f172a;
+        --muted: #475569;
+        --primary: #0284c7;
+        --primary-glow: rgba(2, 132, 199, 0.25);
+        --success: #059669;
+        --danger: #e11d48;
+        --border: rgba(15, 23, 42, 0.09);
+        --border-hover: rgba(2, 132, 199, 0.45);
+        --radius: 22px;
+        --shadow: 0 20px 45px -18px rgba(15, 23, 42, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+        background: linear-gradient(
+          135deg,
+          var(--bg-a) 0%,
+          var(--bg-b) 42%,
+          var(--bg-c) 100%
+        );
+        background-attachment: fixed;
+        color: var(--text);
+        min-height: 100vh;
+        line-height: 1.65;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      /* مسرح الأشكال الـ 3D */
+      .scene-3d {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        perspective: 1100px;
+        overflow: hidden;
+      }
+      .parallax-3d {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+        transition: transform 0.18s ease-out;
+      }
+      .cube {
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        transform-style: preserve-3d;
+        animation: spinCube 22s linear infinite;
+      }
+      .cube-1 {
+        top: 10%;
+        left: 7%;
+      }
+      .cube-2 {
+        bottom: 14%;
+        right: 6%;
+        width: 70px;
+        height: 70px;
+        animation-duration: 18s;
+        animation-direction: reverse;
+      }
+      .cube .face {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 1.5px solid rgba(255, 255, 255, 0.85);
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          rgba(56, 189, 248, 0.28),
+          rgba(129, 140, 248, 0.22)
+        );
+        backdrop-filter: blur(4px);
+      }
+      .cube-1 .front {
+        transform: rotateY(0deg) translateZ(45px);
+      }
+      .cube-1 .back {
+        transform: rotateY(180deg) translateZ(45px);
+      }
+      .cube-1 .right {
+        transform: rotateY(90deg) translateZ(45px);
+      }
+      .cube-1 .left {
+        transform: rotateY(-90deg) translateZ(45px);
+      }
+      .cube-1 .top {
+        transform: rotateX(90deg) translateZ(45px);
+      }
+      .cube-1 .bottom {
+        transform: rotateX(-90deg) translateZ(45px);
+      }
+      .cube-2 .front {
+        transform: rotateY(0deg) translateZ(35px);
+      }
+      .cube-2 .back {
+        transform: rotateY(180deg) translateZ(35px);
+      }
+      .cube-2 .right {
+        transform: rotateY(90deg) translateZ(35px);
+      }
+      .cube-2 .left {
+        transform: rotateY(-90deg) translateZ(35px);
+      }
+      .cube-2 .top {
+        transform: rotateX(90deg) translateZ(35px);
+      }
+      .cube-2 .bottom {
+        transform: rotateX(-90deg) translateZ(35px);
+      }
+      @keyframes spinCube {
+        from {
+          transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        }
+        to {
+          transform: rotateX(360deg) rotateY(360deg) rotateZ(120deg);
+        }
+      }
+
+      .orb-3d {
+        position: absolute;
+        border-radius: 50%;
+        box-shadow: inset -16px -22px 34px rgba(15, 23, 42, 0.12),
+          inset 14px 16px 26px rgba(255, 255, 255, 0.92),
+          0 25px 45px -18px rgba(2, 132, 199, 0.35);
+        animation: floatOrb 9s ease-in-out infinite;
+      }
+      .orb-1 {
+        width: 150px;
+        height: 150px;
+        top: 6%;
+        right: 10%;
+        background: radial-gradient(
+          circle at 30% 28%,
+          #ffffff 0%,
+          #bae6fd 35%,
+          #38bdf8 80%,
+          #0284c7 100%
+        );
+      }
+      .orb-2 {
+        width: 110px;
+        height: 110px;
+        bottom: 10%;
+        left: 10%;
+        background: radial-gradient(
+          circle at 32% 28%,
+          #ffffff 0%,
+          #ddd6fe 38%,
+          #a78bfa 82%,
+          #6366f1 100%
+        );
+        animation-delay: -3s;
+        animation-duration: 11s;
+      }
+      .orb-3 {
+        width: 72px;
+        height: 72px;
+        top: 48%;
+        left: 3%;
+        background: radial-gradient(
+          circle at 30% 30%,
+          #ffffff 0%,
+          #a7f3d0 40%,
+          #34d399 88%,
+          #059669 100%
+        );
+        animation-delay: -5s;
+        animation-duration: 8s;
+      }
+      @keyframes floatOrb {
+        0%,
+        100% {
+          transform: translateY(0px) translateZ(30px);
+        }
+        50% {
+          transform: translateY(-22px) translateZ(55px);
+        }
+      }
+
+      .torus-3d {
+        position: absolute;
+        width: 190px;
+        height: 190px;
+        top: 52%;
+        right: 1%;
+        border-radius: 50%;
+        border: 18px solid rgba(255, 255, 255, 0.55);
+        transform-style: preserve-3d;
+        animation: tiltRing 14s ease-in-out infinite;
+      }
+      @keyframes tiltRing {
+        0%,
+        100% {
+          transform: rotateX(62deg) rotateY(-18deg) rotateZ(0deg);
+        }
+        50% {
+          transform: rotateX(55deg) rotateY(22deg) rotateZ(180deg);
+        }
+      }
+
+      .float-badge-3d {
+        position: absolute;
+        top: 28%;
+        left: 16%;
+        padding: 10px 18px;
+        border-radius: 16px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: 1.5rem;
+        color: #0284c7;
+        background: rgba(255, 255, 255, 0.78);
+        border: 1px solid rgba(255, 255, 255, 0.95);
+        animation: bobBadge 7s ease-in-out infinite;
+      }
+      @keyframes bobBadge {
+        0%,
+        100% {
+          transform: translateY(0) rotateZ(-8deg) rotateY(15deg);
+        }
+        50% {
+          transform: translateY(-14px) rotateZ(-4deg) rotateY(-10deg);
+        }
+      }
+
+      .app {
+        position: relative;
+        z-index: 1;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 24px 18px 72px;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        align-items: center;
+        justify-content: space-between;
+        background: var(--surface);
+        backdrop-filter: blur(22px);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: var(--radius);
+        padding: 20px 24px;
+        margin-bottom: 20px;
+        box-shadow: var(--shadow);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .logo {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #0284c7, #6366f1);
+        display: grid;
+        place-items: center;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 800;
+        font-size: 1.2rem;
+        color: #ffffff;
+        box-shadow: 0 12px 24px -8px var(--primary-glow);
+      }
+      header h1 {
+        font-size: 1.42rem;
+        font-weight: 800;
+      }
+      header p {
+        color: var(--muted);
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .progress-wrap {
+        min-width: 220px;
+        flex: 1;
+        max-width: 340px;
+      }
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.84rem;
+        color: var(--muted);
+        margin-bottom: 6px;
+        font-weight: 700;
+      }
+      .progress-track {
+        height: 10px;
+        background: rgba(15, 23, 42, 0.08);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, #0284c7, #10b981);
+        border-radius: 999px;
+        transition: width 0.5s ease;
+      }
+
+      button {
+        font-family: inherit;
+        cursor: pointer;
+        border: 1px solid var(--border);
+        background: var(--card);
+        color: var(--text);
+        padding: 9px 15px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+      }
+      button:hover:not(:disabled) {
+        transform: translateY(-2px);
+        border-color: var(--border-hover);
+        background: #ffffff;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #0284c7, #6366f1);
+        color: #ffffff;
+        border: none;
+        padding: 12px 22px;
+      }
+      .btn-reset {
+        background: rgba(225, 29, 72, 0.08);
+        border-color: rgba(225, 29, 72, 0.28);
+        color: #be123c;
+        font-size: 0.84rem;
+      }
+      .btn-mic {
+        background: rgba(5, 150, 105, 0.1);
+        border-color: rgba(5, 150, 105, 0.35);
+        color: #047857;
+      }
+
+      .levels-bar {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .level-card {
+        background: var(--surface);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+        border-radius: 18px;
+        padding: 15px;
+        text-align: right;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(18px);
+        box-shadow: var(--shadow);
+      }
+      .level-card::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 4px;
+        background: transparent;
+      }
+      .level-card.active {
+        border-color: var(--primary);
+        background: rgba(255, 255, 255, 0.95);
+      }
+      .level-card.active::before {
+        background: linear-gradient(90deg, #0284c7, #6366f1);
+      }
+      .level-card.completed {
+        border-color: rgba(5, 150, 105, 0.45);
+      }
+      .level-card.completed::before {
+        background: var(--success);
+      }
+      .level-card.locked {
+        opacity: 0.56;
+        filter: grayscale(0.25);
+      }
+      .level-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+      }
+      .level-code {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.45rem;
+        font-weight: 800;
+      }
+      .level-name {
+        font-size: 0.85rem;
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .badge {
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.06);
+        color: var(--muted);
+      }
+      .badge.ok {
+        background: rgba(16, 185, 129, 0.16);
+        color: #047857;
+      }
+      .badge.lock {
+        background: rgba(244, 63, 94, 0.14);
+        color: #be123c;
+      }
+      .badge.open {
+        background: rgba(2, 132, 199, 0.14);
+        color: #0369a1;
+      }
+
+      .workspace {
+        background: var(--surface);
+        backdrop-filter: blur(22px);
+        border: 1px solid rgba(255, 255, 255, 0.92);
+        border-radius: var(--radius);
+        padding: 24px;
+        box-shadow: var(--shadow);
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        background: rgba(255, 255, 255, 0.65);
+        border: 1px solid var(--border);
+        padding: 6px;
+        border-radius: 15px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+      }
+      .tabs button {
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        padding: 9px 14px;
+        border-radius: 11px;
+      }
+      .tabs button:hover {
+        transform: none;
+        color: #0f172a;
+        background: rgba(2, 132, 199, 0.08);
+      }
+      .tabs button.active {
+        background: linear-gradient(135deg, #0284c7, #6366f1);
+        color: #ffffff;
+      }
+
+      .section-title {
+        font-size: 1.24rem;
+        margin: 2px 0 14px;
+      }
+      .sub-title {
+        font-size: 1.08rem;
+        color: #0369a1;
+        margin: 24px 0 12px;
+      }
+      .fade-in {
+        animation: fadeUp 0.28s ease;
+      }
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(7px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .controls-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+        align-items: center;
+      }
+      .search-box {
+        flex: 1;
+        min-width: 220px;
+        max-width: 420px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+        color: var(--text);
+        font-family: inherit;
+      }
+      .chip {
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+      }
+      .chip.active {
+        background: rgba(2, 132, 199, 0.14);
+        border-color: var(--primary);
+        color: #0369a1;
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        margin-bottom: 18px;
+        background: var(--card);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+      th,
+      td {
+        padding: 12px 14px;
+        text-align: right;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      th {
+        background: rgba(2, 132, 199, 0.08);
+        color: #0369a1;
+        font-weight: 800;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      .ltr-code {
+        direction: ltr;
+        text-align: left;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #0284c7;
+        font-weight: 700;
+      }
+      .trap {
+        color: #be123c;
+        font-weight: 700;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 13px;
+      }
+      .mini-trick {
+        background: #ffffff;
+        border: 1px solid rgba(2, 132, 199, 0.22);
+        border-radius: 15px;
+        padding: 14px;
+        box-shadow: 0 10px 24px -18px rgba(15, 23, 42, 0.25);
+      }
+      .mini-trick h4 {
+        color: #0369a1;
+        font-size: 0.98rem;
+        margin-bottom: 5px;
+      }
+      .mini-trick p {
+        color: #334155;
+        font-size: 0.88rem;
+      }
+      .mini-trick code {
+        display: block;
+        margin-top: 8px;
+        padding: 7px 10px;
+        border-radius: 10px;
+        background: rgba(2, 132, 199, 0.07);
+        color: #0284c7;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        direction: ltr;
+        text-align: left;
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .templates-panel {
+        background: rgba(209, 250, 229, 0.55);
+        border: 1px solid rgba(5, 150, 105, 0.28);
+        border-radius: 18px;
+        padding: 18px;
+        margin-bottom: 22px;
+      }
+      .template-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+        gap: 11px;
+        margin-top: 12px;
+      }
+      .template-card {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .template-phrase {
+        direction: ltr;
+        text-align: left;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        color: #047857;
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+      .template-ar {
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      .template-actions {
+        display: flex;
+        gap: 7px;
+        margin-top: auto;
+      }
+
+      .grammar-box {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-right: 5px solid var(--primary);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 13px;
+      }
+      .grammar-box h3 {
+        font-size: 1.05rem;
+        margin-bottom: 5px;
+      }
+      .grammar-box p {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .formula {
+        margin-top: 7px;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        direction: ltr;
+        text-align: left;
+        font-size: 0.87rem;
+        color: #4f46e5;
+        font-weight: 700;
+      }
+      .grammar-meta {
+        margin-top: 7px;
+        font-size: 0.85rem;
+        color: #be123c;
+        font-weight: 700;
+      }
+      .example {
+        margin-top: 10px;
+        padding: 10px 13px;
+        border-radius: 12px;
+        background: rgba(2, 132, 199, 0.07);
+        border: 1px solid rgba(2, 132, 199, 0.18);
+        direction: ltr;
+        text-align: left;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.9rem;
+        color: #0369a1;
+        font-weight: 600;
+      }
+
+      .vocab-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+        gap: 13px;
+      }
+      .vocab-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .vocab-card.nature-card {
+        border-color: rgba(5, 150, 105, 0.34);
+        background: rgba(236, 253, 245, 0.9);
+      }
+      .vocab-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+      }
+      .vocab-word {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 1.16rem;
+        font-weight: 800;
+        direction: ltr;
+        color: #0284c7;
+      }
+      .vocab-card.nature-card .vocab-word {
+        color: #047857;
+      }
+      .btn-speak {
+        padding: 4px 10px;
+        font-size: 0.78rem;
+        border-radius: 999px;
+        background: rgba(2, 132, 199, 0.1);
+        border-color: rgba(2, 132, 199, 0.28);
+        color: #0369a1;
+      }
+      .vocab-pos {
+        font-size: 0.74rem;
+        color: #4f46e5;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-weight: 700;
+      }
+      .vocab-meaning {
+        font-weight: 700;
+        font-size: 0.96rem;
+      }
+      .vocab-example {
+        direction: ltr;
+        text-align: left;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 0.84rem;
+        color: #334155;
+        background: rgba(15, 23, 42, 0.04);
+        padding: 8px 10px;
+        border-radius: 10px;
+        margin-top: auto;
+      }
+
+      .audio-panel {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      .transcript {
+        margin-top: 12px;
+        padding: 14px;
+        border-radius: 12px;
+        background: #f8fafc;
+        direction: ltr;
+        text-align: left;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        border: 1px dashed rgba(2, 132, 199, 0.4);
+      }
+
+      .speaking-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      .starter {
+        margin-top: 8px;
+        font-size: 0.85rem;
+        color: #334155;
+        font-weight: 600;
+      }
+      .speech-out {
+        margin-top: 10px;
+        padding: 12px;
+        border-radius: 12px;
+        background: rgba(2, 132, 199, 0.08);
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .quiz-q {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 18px;
+        margin-bottom: 14px;
+      }
+      .quiz-q-title {
+        font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        direction: ltr;
+        text-align: left;
+        margin-bottom: 12px;
+      }
+      .options {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 9px;
+      }
+      .option-btn {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        text-align: left;
+        direction: ltr;
+        padding: 11px 13px;
+        background: #f8fafc;
+        font-weight: 600;
+      }
+      .option-btn.selected {
+        border-color: var(--primary);
+        background: rgba(2, 132, 199, 0.14);
+        color: #0369a1;
+      }
+      .explain {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 0.87rem;
+        font-weight: 700;
+      }
+      .explain.ok {
+        background: rgba(16, 185, 129, 0.14);
+        color: #047857;
+        border: 1px solid rgba(5, 150, 105, 0.35);
+      }
+      .explain.bad {
+        background: rgba(244, 63, 94, 0.12);
+        color: #be123c;
+        border: 1px solid rgba(225, 29, 72, 0.3);
+      }
+
+      .result-banner {
+        margin-top: 18px;
+        padding: 15px 18px;
+        border-radius: 14px;
+        font-weight: 800;
+      }
+      .result-pass {
+        background: rgba(16, 185, 129, 0.16);
+        border: 1px solid var(--success);
+        color: #065f46;
+      }
+      .result-fail {
+        background: rgba(244, 63, 94, 0.12);
+        border: 1px solid var(--danger);
+        color: #9f1239;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene-3d" aria-hidden="true">
+      <div class="parallax-3d" id="parallax3d">
+        <div class="orb-3d orb-1"></div>
+        <div class="orb-3d orb-2"></div>
+        <div class="orb-3d orb-3"></div>
+        <div class="torus-3d"></div>
+        <div class="float-badge-3d">Aa</div>
+        <div class="cube cube-1">
+          <div class="face front"></div>
+          <div class="face back"></div>
+          <div class="face right"></div>
+          <div class="face left"></div>
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+        </div>
+        <div class="cube cube-2">
+          <div class="face front"></div>
+          <div class="face back"></div>
+          <div class="face right"></div>
+          <div class="face left"></div>
+          <div class="face top"></div>
+          <div class="face bottom"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="app">
+      <header>
+        <div class="brand">
+          <div class="logo">EN</div>
+          <div>
+            <h1>English Mastery Pro v10</h1>
+            <p id="progressSummary">جاري تحميل التقدم...</p>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span>تقدمك العام</span><span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <button class="btn-reset" onclick="resetProgress()">
+          إعادة ضبط التقدم
+        </button>
+      </header>
+
+      <section class="levels-bar" id="levelsBar"></section>
+
+      <main class="workspace">
+        <div class="tabs">
+          <button
+            id="tab-cheatsheet"
+            class="active"
+            onclick="switchTab('cheatsheet')"
+          >
+            ⚡ تريكات ومراجعة
+          </button>
+          <button id="tab-grammar" onclick="switchTab('grammar')">
+            📘 قواعد + قوالب المستوى
+          </button>
+          <button id="tab-vocab" onclick="switchTab('vocab')">
+            🗂️ الكلمات
+          </button>
+          <button id="tab-listening" onclick="switchTab('listening')">
+            🎧 Listening
+          </button>
+          <button id="tab-speaking" onclick="switchTab('speaking')">
+            🎙️ Speaking
+          </button>
+          <button id="tab-quiz" onclick="switchTab('quiz')">
+            📝 الاختبار (70%)
+          </button>
+        </div>
+        <div id="contentArea"></div>
+      </main>
+    </div>
+
+    <script>
+      const p3d = document.getElementById('parallax3d');
+      window.addEventListener('mousemove', (e) => {
+        const rx = (e.clientY / window.innerHeight - 0.5) * -8;
+        const ry = (e.clientX / window.innerWidth - 0.5) * 10;
+        p3d.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+
+      const MINI_TRICKS = [
+        {
+          title: 'متى أضيف s / es / ies؟',
+          desc: 'مع he/she/it في المضارع البسيط؛ ch,sh,s,x,o → es، ساكن+y → ies.',
+          ex: 'watches / studies / plays',
+        },
+        {
+          title: 'متى أحط V-ing بعد to؟',
+          desc: 'في تعبيرات ثابتة زي look forward to و be used to.',
+          ex: 'I look forward to seeing you.',
+        },
+        {
+          title: 'a / an حسب الصوت',
+          desc: 'نسمع أول صوت مش الحرف؛ h الصامتة تاخد an.',
+          ex: 'an hour / a university',
+        },
+        {
+          title: 'in / on / at للوقت',
+          desc: 'in شهور وسنين، on أيام وتواريخ، at ساعات محددة.',
+          ex: 'in May / on Friday / at 5 PM',
+        },
+        {
+          title: 'ed / ing للصفات',
+          desc: 'ed للشعور (شخص)، ing للسبب (شيء).',
+          ex: 'I am bored / The class is boring.',
+        },
+        {
+          title: 'say / tell',
+          desc: 'tell لازم بعدها شخص، say مش لازم.',
+          ex: "He told me. / He said it's fine.",
+        },
+      ];
+
+      const RULE_GROUPS = {
+        basic: [
+          {
+            rule: 'Present Simple',
+            use: 'عادات وحقائق يومية',
+            example: 'She studies every night.',
+            trap: 'نسيان s مع المفرد',
+          },
+          {
+            rule: 'Verb to Be',
+            use: 'الحالة والهوية والمكان',
+            example: 'I am ready now.',
+            trap: 'حذف am/is/are',
+          },
+          {
+            rule: 'Articles (a/an/the)',
+            use: 'نكرة حسب الصوت أو محدد',
+            example: 'an hour / the book',
+            trap: 'a قبل صوت متحرك',
+          },
+          {
+            rule: 'Past Simple',
+            use: 'حدث منتهي في الماضي',
+            example: 'I finished yesterday.',
+            trap: 'V2 بعد did',
+          },
+          {
+            rule: 'Comparatives',
+            use: 'مقارنة بين اثنين',
+            example: 'This is better.',
+            trap: 'كتابة more better',
+          },
+          {
+            rule: 'Countable / Uncountable',
+            use: 'معدود وغير معدود',
+            example: 'equipment is new',
+            trap: 'جمع advice/equipment',
+          },
+        ],
+        mid: [
+          {
+            rule: 'Present Perfect',
+            use: 'أثر باقي أو تجربة',
+            example: 'I have finished.',
+            trap: 'ربطه بـ yesterday',
+          },
+          {
+            rule: 'Conditionals (1-2)',
+            use: 'واقعي وافتراضي',
+            example: 'If I study, I will pass.',
+            trap: 'would داخل if',
+          },
+          {
+            rule: 'Relative Clauses',
+            use: 'ربط الجمل',
+            example: 'The teacher who helped me.',
+            trap: 'which للعاقل',
+          },
+          {
+            rule: 'Passive Voice',
+            use: 'التركيز على النتيجة',
+            example: 'Results are analyzed.',
+            trap: 'نسيان be + V3',
+          },
+          {
+            rule: 'Reported Speech',
+            use: 'نقل الكلام',
+            example: 'He said he was ready.',
+            trap: 'تجاهل الضمائر',
+          },
+          {
+            rule: 'Linking Devices',
+            use: 'ربط الأفكار',
+            example: 'However, we continued.',
+            trap: 'comma splice',
+          },
+        ],
+        adv: [
+          {
+            rule: 'Third & Mixed Conditionals',
+            use: 'ماضي افتراضي ونتيجة حالية',
+            example: 'If I had slept, I would be sharp.',
+            trap: 'خلط الأزمنة',
+          },
+          {
+            rule: 'Inversion',
+            use: 'تأكيد بعد نفي',
+            example: 'Not only did she pass...',
+            trap: 'عدم عكس المساعد',
+          },
+          {
+            rule: 'Cleft Sentences',
+            use: 'إبراز عنصر',
+            example: 'What matters is consistency.',
+            trap: 'جمع بعد What',
+          },
+          {
+            rule: 'Participle Clauses',
+            use: 'إيجاز متقدم',
+            example: 'Having finished, he left.',
+            trap: 'اختلاف الفاعل',
+          },
+          {
+            rule: 'Subjunctive Mood',
+            use: 'توصيات رسمية',
+            example: 'Recommend that he be...',
+            trap: 'إضافة s للفعل',
+          },
+          {
+            rule: 'Subject-Verb Agreement',
+            use: 'مطابقة الفاعل الحقيقي',
+            example: 'The quality of notes is high.',
+            trap: 'تأثر بالاسم القريب',
+          },
+        ],
+      };
+
+      const LEVELS = [
+        {
+          id: 'A1',
+          title: 'المستوى A1 - التأسيس',
+          templates: [
+            ['Hello, my name is...', 'أهلاً، اسمي...'],
+            ['I am from...', 'أنا من...'],
+            ['Nice to meet you.', 'تشرفت بمعرفتك.'],
+            ["I don't understand.", 'أنا مش فاهم.'],
+            ['Can you help me?', 'ممكن تساعدني؟'],
+            ['Where is the room?', 'فين الغرفة؟'],
+            ['What time is it?', 'الساعة كام؟'],
+            ['I like this class.', 'أنا حابب الحصة دي.'],
+            ['I need a pen.', 'محتاج قلم.'],
+            ['Please speak slowly.', 'من فضلك اتكلم ببطء.'],
+            ['See you tomorrow.', 'أشوفك بكرة.'],
+            ['Thank you so much.', 'شكراً جداً.'],
+            ['I am ready.', 'أنا جاهز.'],
+            ['No problem at all.', 'ولا يهمك خالص.'],
+            ["Let's start now.", 'يلا نبدأ دلوقتي.'],
+            ['This is my friend.', 'ده صديقي.'],
+            ['I have a question.', 'عندي سؤال.'],
+            ['Good job!', 'شغل ممتاز!'],
+          ],
+          grammar: [
+            {
+              rule: 'Present Simple',
+              desc: 'للحقائق والعادات اليومية البسيطة.',
+              formula: 'S + V1(s/es)',
+              trap: 'لا تقل She study',
+              example: 'She studies English every evening.',
+            },
+            {
+              rule: 'Verb to Be',
+              desc: 'لوصف الحالة والهوية والمكان.',
+              formula: 'am / is / are',
+              trap: 'لا تحذف am/is/are',
+              example: 'I am ready for the lecture.',
+            },
+            {
+              rule: 'Articles (a / an / the)',
+              desc: 'a/an للنكرة حسب الصوت، the للمحدد.',
+              formula: 'a/an + singular noun',
+              trap: 'an hour / a university',
+              example: 'He bought an umbrella yesterday.',
+            },
+          ],
+          vocab: [
+            [
+              'Schedule',
+              'noun',
+              'جدول مواعيد',
+              'My class schedule starts at 9 AM.',
+            ],
+            ['Improve', 'verb', 'يحسّن', 'Reading helps improve vocabulary.'],
+            ['Habit', 'noun', 'عادة', 'Exercise is a healthy habit.'],
+            [
+              'Answer',
+              'noun/verb',
+              'إجابة / يجيب',
+              'Can you answer this question?',
+            ],
+            ['Notebook', 'noun', 'دفتر ملاحظات', 'Bring a notebook to class.'],
+            ['Library', 'noun', 'مكتبة', 'I study in the library.'],
+            ['Cat', 'nature noun', 'قطة', 'The cat sleeps on the sofa.'],
+            ['Dog', 'nature noun', 'كلب', 'The dog runs in the yard.'],
+            ['Bird', 'nature noun', 'طائر', 'A bird sings on the tree.'],
+            ['Tree', 'nature noun', 'شجرة', 'That tree gives nice shade.'],
+            ['River', 'nature noun', 'نهر', 'The river is wide and calm.'],
+            ['Sun', 'nature noun', 'شمس', 'The sun rises in the east.'],
+          ],
+          listening: {
+            title: 'First Week on Campus',
+            text: 'On my first week at university, I woke up early every day to check the room numbers on my schedule. The morning lectures were fast, so I sat in the front row and wrote down new words in a small notebook. In the afternoon, I met two classmates at the library to review the lesson together.',
+            questions: [
+              {
+                q: 'Why did the speaker wake up early?',
+                options: [
+                  'To check room numbers',
+                  'To buy groceries',
+                  'To take a bus tour',
+                ],
+                answer: 0,
+                exp: 'لمراجعة أرقام القاعات في الجدول.',
+              },
+              {
+                q: 'Where did the speaker sit?',
+                options: ['At the back', 'In the front row', 'Near the door'],
+                answer: 1,
+                exp: 'sat in the front row.',
+              },
+              {
+                q: 'Who did the speaker meet?',
+                options: ['A professor', 'Two classmates', 'A librarian'],
+                answer: 1,
+                exp: 'met two classmates.',
+              },
+              {
+                q: 'What did they write?',
+                options: ['Prices', 'New words', 'Routes'],
+                answer: 1,
+                exp: 'wrote down new words.',
+              },
+              {
+                q: 'How were the lectures?',
+                options: ['Slow', 'Fast', 'Cancelled'],
+                answer: 1,
+                exp: 'The morning lectures were fast.',
+              },
+            ],
+          },
+          speaking: [
+            {
+              prompt: 'قدّم نفسك وهدفك',
+              starter: 'Try: Hello, my name is...',
+              target: 'Hello, my name is Ahmed and I am learning English.',
+            },
+            {
+              prompt: 'اطلب إعادة الكلام ببطء',
+              starter: 'Try: Please speak slowly.',
+              target: 'Please speak slowly, I am still learning.',
+            },
+          ],
+          quiz: [
+            {
+              q: 'She ___ to the library every day.',
+              options: ['go', 'goes', 'going'],
+              answer: 1,
+              exp: 'مع she نضيف es.',
+            },
+            {
+              q: 'They ___ students.',
+              options: ['is', 'am', 'are'],
+              answer: 2,
+              exp: 'الجمع يأخذ are.',
+            },
+            {
+              q: 'He waited for ___ hour.',
+              options: ['a', 'an', 'the'],
+              answer: 1,
+              exp: 'hour تبدأ بصوت متحرك.',
+            },
+            {
+              q: 'She studies at ___ university.',
+              options: ['a', 'an', 'the'],
+              answer: 0,
+              exp: 'university تبدأ بصوت ساكن.',
+            },
+            {
+              q: 'Does he ___ English?',
+              options: ['studies', 'study', 'studying'],
+              answer: 1,
+              exp: 'بعد does مصدر.',
+            },
+            {
+              q: "Which means 'يحسّن'?",
+              options: ['Improve', 'Delay', 'Forget'],
+              answer: 0,
+              exp: 'Improve = يحسّن.',
+            },
+            {
+              q: 'Can I ___ your pen?',
+              options: ['borrow', 'lend', 'borrowed'],
+              answer: 0,
+              exp: 'borrow = يستعير.',
+            },
+            {
+              q: 'He ___ late for class.',
+              options: ['is never', 'never is', 'are never'],
+              answer: 0,
+              exp: 'ظرف التكرار بعد verb to be.',
+            },
+          ],
+        },
+        {
+          id: 'A2',
+          title: 'المستوى A2 - ما قبل المتوسط',
+          templates: [
+            ["I'm not sure about that.", 'مش متأكد من النقطة دي.'],
+            ['Can you explain it again?', 'ممكن تشرحها تاني؟'],
+            ['That makes sense.', 'ده منطقي.'],
+            ['I forgot to mention...', 'نسيت أذكر إن...'],
+            ['What do you think?', 'إيه رأيك؟'],
+            ['I agree with you.', 'متفق معاك.'],
+            ['In my opinion, ...', 'في رأيي...'],
+            ["Let's check together.", 'خلينا نراجع سوا.'],
+            ['I finished it earlier.', 'خلصتها بدري.'],
+            ['We have enough time.', 'معانا وقت كافي.'],
+            ['It was a bit hard.', 'كانت صعبة شوية.'],
+            ["I'll send it soon.", 'هبعتها قريب.'],
+          ],
+          grammar: [
+            {
+              rule: 'Past Simple',
+              desc: 'حدث منتهي في وقت محدد.',
+              formula: 'S + V2 | did + V1',
+              trap: 'بعد did مصدر فقط',
+              example: 'Did you finish yesterday?',
+            },
+            {
+              rule: 'Comparatives',
+              desc: 'مقارنة وتفضيل.',
+              formula: 'more/er | most/est',
+              trap: 'لا تجمع more + er',
+              example: 'This lesson is better than that one.',
+            },
+          ],
+          vocab: [
+            ['Decision', 'noun', 'قرار', 'That was a smart decision.'],
+            ['Equipment', 'noun', 'معدات', 'The lab has modern equipment.'],
+            ['Require', 'verb', 'يتطلب', 'This course requires practice.'],
+            ['Deadline', 'noun', 'موعد نهائي', 'Submit before the deadline.'],
+            ['Eagle', 'nature noun', 'نسر', 'An eagle flies high.'],
+            ['Wolf', 'nature noun', 'ذئب', 'Wolves live in packs.'],
+            ['Forest', 'nature noun', 'غابة', 'The forest was quiet.'],
+            ['Valley', 'nature noun', 'وادٍ', 'A village sits in the valley.'],
+          ],
+          listening: {
+            title: 'Preparing for a Group Quiz',
+            text: "Last night I finished reading the chapter, although I was still confused about two grammar rules. Today, Omar suggested meeting at four o'clock to compare our answers. We only have a little time left, so we decided to focus on the hardest examples first.",
+            questions: [
+              {
+                q: 'What did the speaker finish?',
+                options: [
+                  'Reading the chapter',
+                  'Writing an essay',
+                  'Final exam',
+                ],
+                answer: 0,
+                exp: 'finished reading the chapter.',
+              },
+              {
+                q: 'What time did Omar suggest?',
+                options: ['Two', 'Four', 'Six'],
+                answer: 1,
+                exp: "at four o'clock.",
+              },
+              {
+                q: 'What first?',
+                options: ['Easy review', 'Hardest examples', 'Vocab'],
+                answer: 1,
+                exp: 'hardest examples first.',
+              },
+              {
+                q: 'How did they feel?',
+                options: ['Confused', 'Bored', 'Tired'],
+                answer: 0,
+                exp: 'confused about two rules.',
+              },
+              {
+                q: 'Time left?',
+                options: ['Plenty', 'A little', 'None'],
+                answer: 1,
+                exp: 'only a little time left.',
+              },
+            ],
+          },
+          speaking: [
+            {
+              prompt: 'عبر عن رأيك ببساطة',
+              starter: 'Try: In my opinion...',
+              target: 'In my opinion, daily practice is best.',
+            },
+            {
+              prompt: 'اقترح مراجعة',
+              starter: "Try: Let's check together.",
+              target: "Let's check together before the quiz.",
+            },
+          ],
+          quiz: [
+            {
+              q: 'I ___ it two hours ago.',
+              options: ['have finished', 'finished', 'finish'],
+              answer: 1,
+              exp: 'ago = Past Simple.',
+            },
+            {
+              q: 'Did she ___ the email?',
+              options: ['sent', 'send', 'sends'],
+              answer: 1,
+              exp: 'بعد did مصدر.',
+            },
+            {
+              q: 'The ___ is new.',
+              options: ['equipment', 'equipments', 'equip'],
+              answer: 0,
+              exp: 'غير معدود.',
+            },
+            {
+              q: 'This is ___ than before.',
+              options: ['more good', 'better', 'best'],
+              answer: 1,
+              exp: 'better.',
+            },
+            {
+              q: 'He ___ me the answer.',
+              options: ['said', 'told', 'spoke'],
+              answer: 1,
+              exp: 'told + شخص.',
+            },
+            {
+              q: 'I look forward to ___ you.',
+              options: ['see', 'seeing', 'saw'],
+              answer: 1,
+              exp: 'look forward to + V-ing.',
+            },
+            {
+              q: 'We lived here ___ 2024.',
+              options: ['for', 'since', 'ago'],
+              answer: 1,
+              exp: 'since + نقطة بداية.',
+            },
+            {
+              q: "Which means 'موعد نهائي'?",
+              options: ['Deadline', 'Benefit', 'Habit'],
+              answer: 0,
+              exp: 'Deadline.',
+            },
+          ],
+        },
+        {
+          id: 'B1',
+          title: 'المستوى B1 - المتوسط',
+          templates: [
+            ['What I mean is...', 'اللي أقصده هو...'],
+            ['Let me rephrase that.', 'خليني أقولها بطريقة تانية.'],
+            ['That depends on...', 'ده بيعتمد على...'],
+            ["I'm trying to say that...", 'بحاول أقول إن...'],
+            ['Could you give an example?', 'ممكن تدي مثال؟'],
+            ['On the other hand, ...', 'من ناحية تانية...'],
+            ['It turns out that...', 'اتضح إن...'],
+            ["I'd rather start with...", 'أفضل أبدأ بـ...'],
+            ['We need to figure out...', 'محتاجين نكتشف/نفهم...'],
+            ['As far as I know, ...', 'على حد علمي...'],
+            ['Keep in mind that...', 'خلي في بالك إن...'],
+            ['To be honest, ...', 'بصراحة...'],
+          ],
+          grammar: [
+            {
+              rule: 'First & Second Conditional',
+              desc: 'واقعي وافتراضي.',
+              formula: 'If+V1, will+V1 | If+V2, would+V1',
+              trap: 'لا would داخل if',
+              example: 'If I revise early, I will pass.',
+            },
+            {
+              rule: 'Relative Clauses',
+              desc: 'ربط الجمل.',
+              formula: 'who / which / where',
+              trap: 'لا which للعاقل',
+              example: 'The lecturer who taught us was clear.',
+            },
+          ],
+          vocab: [
+            ['Evidence', 'noun', 'دليل', 'There is strong evidence.'],
+            ['Achieve', 'verb', 'يحقق', 'Consistency helps achieve goals.'],
+            ['Reliable', 'adj', 'موثوق', 'Use reliable sources.'],
+            ['Clarify', 'verb', 'يوضح', 'Let me clarify that point.'],
+            [
+              'Predator',
+              'nature noun',
+              'مفترس',
+              'The falcon is a fast predator.',
+            ],
+            [
+              'Habitat',
+              'nature noun',
+              'موطن طبيعي',
+              'Wetlands are vital habitats.',
+            ],
+            [
+              'Migration',
+              'nature noun',
+              'هجرة',
+              'Bird migration follows seasons.',
+            ],
+            [
+              'Camouflage',
+              'nature noun',
+              'تمويه',
+              'Chameleons use camouflage.',
+            ],
+          ],
+          listening: {
+            title: 'Overcoming Speaking Anxiety',
+            text: 'Many students understand grammar rules quite well, yet they hesitate to speak in seminars because they fear making embarrassing mistakes. A practical approach is to use short framing phrases, ask clarifying questions, and focus on getting the main idea across before polishing every detail.',
+            questions: [
+              {
+                q: 'Why hesitate?',
+                options: ['Fear of mistakes', 'No books', 'Short time'],
+                answer: 0,
+                exp: 'fear making mistakes.',
+              },
+              {
+                q: 'First priority?',
+                options: ['Dictionaries', 'Main idea', 'Silence'],
+                answer: 1,
+                exp: 'main idea across.',
+              },
+              {
+                q: 'Fluency aid?',
+                options: ['Framing phrases', 'Skipping', 'Reading once'],
+                answer: 0,
+                exp: 'framing phrases.',
+              },
+              {
+                q: 'Questions?',
+                options: ['Clarifying', 'Trick', 'None'],
+                answer: 0,
+                exp: 'clarifying questions.',
+              },
+              {
+                q: 'Grammar?',
+                options: ['Quite well', 'None', 'Forgot'],
+                answer: 0,
+                exp: 'quite well.',
+              },
+            ],
+          },
+          speaking: [
+            {
+              prompt: 'أعد الصياغة بأسلوب طبيعي',
+              starter: 'Try: Let me rephrase that.',
+              target: 'Let me rephrase that so it is clearer.',
+            },
+            {
+              prompt: 'اطلب مثالاً',
+              starter: 'Try: Could you give an example?',
+              target: 'Could you give an example from real life?',
+            },
+          ],
+          quiz: [
+            {
+              q: 'If you ___ more, you will remember.',
+              options: ['practice', 'practiced', 'will practice'],
+              answer: 0,
+              exp: 'الشرطية الأولى.',
+            },
+            {
+              q: 'The mentor ___ helped me.',
+              options: ['which', 'who', 'where'],
+              answer: 1,
+              exp: 'who للعاقل.',
+            },
+            {
+              q: 'Good at ___ problems.',
+              options: ['solve', 'solving', 'solved'],
+              answer: 1,
+              exp: 'حرف جر + V-ing.',
+            },
+            {
+              q: 'They objected to ___ it.',
+              options: ['change', 'changing', 'changed'],
+              answer: 1,
+              exp: 'object to + V-ing.',
+            },
+            {
+              q: '___ the rain, we played.',
+              options: ['Although', 'Despite', 'Because'],
+              answer: 1,
+              exp: 'Despite + اسم.',
+            },
+            {
+              q: 'Stress can ___ focus.',
+              options: ['affect', 'effect', 'effective'],
+              answer: 0,
+              exp: 'affect فعل.',
+            },
+            {
+              q: 'We need to ___ the term.',
+              options: ['look up', 'give up', 'put off'],
+              answer: 0,
+              exp: 'look up.',
+            },
+            {
+              q: "Which means 'موثوق'?",
+              options: ['Reliable', 'Vague', 'Rare'],
+              answer: 0,
+              exp: 'Reliable.',
+            },
+          ],
+        },
+        {
+          id: 'B2',
+          title: 'المستوى B2 - فوق المتوسط (أكاديمي)',
+          templates: [
+            ['From my perspective, ...', 'من منظوري...'],
+            ['While some argue that...', 'بينما يرى البعض أن...'],
+            ['Nevertheless, the data shows...', 'ومع ذلك، البيانات توضح...'],
+            ['Consequently, we must...', 'وبالتالي، يجب أن...'],
+            ['This raises a key question.', 'ده يطرح سؤالاً محورياً.'],
+            ['To put it in context, ...', 'لو وضعناها في سياقها...'],
+            ['One limitation is that...', 'من القيود أن...'],
+            ['Acknowledge counterarguments.', 'الاعتراف بالرأي المقابل.'],
+            ['Correlation is not causation.', 'الارتباط لا يعني السببية.'],
+            ['To sum up the findings, ...', 'لتلخيص النتائج...'],
+            ['It is worth noting that...', 'جدير بالذكر أن...'],
+            ['A feasible alternative is...', 'بديل قابل للتنفيذ هو...'],
+          ],
+          grammar: [
+            {
+              rule: 'Passive Voice (Advanced)',
+              desc: 'التركيز على النتيجة في الأكاديمي.',
+              formula: 'be (tense) + V3',
+              trap: 'مطابقة be مع العدد',
+              example: 'The results are being analyzed.',
+            },
+            {
+              rule: 'Third Conditional',
+              desc: 'ندم أو افتراض في الماضي.',
+              formula: 'If + had + V3, would have + V3',
+              trap: 'لا would have داخل if',
+              example: 'If I had revised, I would have passed.',
+            },
+          ],
+          vocab: [
+            [
+              'Consequently',
+              'adv',
+              'وبالتالي',
+              'Consequently, he missed the bus.',
+            ],
+            ['Evaluate', 'verb', 'يقيّم', 'Evaluate both arguments.'],
+            ['Demonstrate', 'verb', 'يُثبت', 'Data demonstrates progress.'],
+            ['Feasible', 'adj', 'قابل للتنفيذ', 'A feasible study schedule.'],
+            [
+              'Biodiversity',
+              'nature noun',
+              'التنوع البيولوجي',
+              'Forests preserve biodiversity.',
+            ],
+            [
+              'Ecosystem',
+              'nature noun',
+              'نظام بيئي',
+              'Every species shapes the ecosystem.',
+            ],
+            [
+              'Conservation',
+              'nature noun',
+              'حماية البيئة',
+              'Wildlife conservation needs funding.',
+            ],
+            ['Erosion', 'nature noun', 'تعرية', 'Roots reduce soil erosion.'],
+          ],
+          listening: {
+            title: 'Evaluating Academic Claims',
+            text: 'Strong academic writing does more than repeat textbook definitions. Researchers evaluate limitations, acknowledge counterarguments, and explain why a correlation does not automatically prove causation. When presenting findings, clear structure and precise qualifiers prevent overgeneralization.',
+            questions: [
+              {
+                q: 'Correlation != ?',
+                options: ['Causation', 'Publication', 'Accuracy'],
+                answer: 0,
+                exp: 'Causation.',
+              },
+              {
+                q: 'Why qualifiers?',
+                options: ['Avoid overgeneralization', 'Lengthen', 'Omit'],
+                answer: 0,
+                exp: 'prevent overgeneralization.',
+              },
+              {
+                q: 'Academic trait?',
+                options: ['Counterarguments', 'Ignore limits', 'Slang'],
+                answer: 0,
+                exp: 'acknowledge counterarguments.',
+              },
+              {
+                q: 'Researchers evaluate?',
+                options: ['Limitations', 'Prices', 'Fonts'],
+                answer: 0,
+                exp: 'limitations.',
+              },
+              {
+                q: 'Supports findings?',
+                options: ['Clear structure', 'Anecdotes', 'Idioms'],
+                answer: 0,
+                exp: 'clear structure.',
+              },
+            ],
+          },
+          speaking: [
+            {
+              prompt: 'وازن بين رأيين أكاديميين',
+              starter: 'Try: While some argue...',
+              target: 'While some argue otherwise, the evidence is clear.',
+            },
+            {
+              prompt: 'اذكر قيداً بحثياً',
+              starter: 'Try: One limitation is...',
+              target: 'One limitation is the small sample size.',
+            },
+          ],
+          quiz: [
+            {
+              q: 'The report ___ right now.',
+              options: ['is writing', 'is being written', 'has write'],
+              answer: 1,
+              exp: 'Passive مستمر.',
+            },
+            {
+              q: 'Hard test; ___, most passed.',
+              options: ['nevertheless', 'because', 'unless'],
+              answer: 0,
+              exp: 'nevertheless.',
+            },
+            {
+              q: 'If she ___ harder, she would have passed.',
+              options: ['studied', 'had studied', 'would study'],
+              answer: 1,
+              exp: 'الشرطية الثالثة.',
+            },
+            {
+              q: 'The quality of these essays ___ high.',
+              options: ['are', 'is', 'were'],
+              answer: 1,
+              exp: 'quality مفرد.',
+            },
+            {
+              q: 'She is committed to ___ accuracy.',
+              options: ['maintain', 'maintaining', 'maintained'],
+              answer: 1,
+              exp: 'committed to + V-ing.',
+            },
+            {
+              q: 'The policy had a major ___.',
+              options: ['affect', 'effect', 'affected'],
+              answer: 1,
+              exp: 'effect اسم.',
+            },
+            {
+              q: 'I prefer writing ___ speaking.',
+              options: ['to', 'than', 'over'],
+              answer: 0,
+              exp: 'prefer X to Y.',
+            },
+            {
+              q: "Which means 'قابل للتنفيذ'?",
+              options: ['Feasible', 'Rigid', 'Trivial'],
+              answer: 0,
+              exp: 'Feasible.',
+            },
+          ],
+        },
+        {
+          id: 'C1',
+          title: 'المستوى C1 - متقدم',
+          templates: [
+            ['Not only does this show...', 'وهذا لا يوضح فقط...'],
+            ['Rarely do we encounter...', 'نادراً ما نواجه...'],
+            ['That distinction is pivotal.', 'هذا التمييز محوري.'],
+            ['Data corroborates the claim.', 'البيانات تؤكد الادعاء.'],
+            ['Substantiate every assertion.', 'ادعم كل ادعاء بدليل.'],
+            ['I recommend that the team...', 'أوصي بأن يقوم الفريق...'],
+            ['A pragmatic compromise is...', 'الحل العملي هو...'],
+            ['Mitigate the ambiguity.', 'خفّف من الغموض.'],
+            ['Concise evidence prevails.', 'الدليل الموجز يغلب.'],
+            ['Scrutinize the premise.', 'افحص المقدمة بدقة.'],
+            ['In essence, ...', 'في جوهره...'],
+            ['To conclude succinctly, ...', 'للاختتام بإيجاز...'],
+          ],
+          grammar: [
+            {
+              rule: 'Inversion',
+              desc: 'تأكيد بعد ظروف النفي.',
+              formula: 'Neg Adv + aux + S + V',
+              trap: 'عكس الترتيب إلزامي',
+              example: 'Not only did she pass, she topped.',
+            },
+            {
+              rule: 'Subjunctive Mood',
+              desc: 'صيغة الأمر/الطلب الرسمية.',
+              formula: 'recommend that + S + base verb',
+              trap: 'عدم إضافة s للفعل',
+              example: 'They recommended that the draft be revised.',
+            },
+          ],
+          vocab: [
+            ['Ambiguous', 'adj', 'غامض', 'Avoid ambiguous wording.'],
+            [
+              'Corroborate',
+              'verb',
+              'يؤكد بدليل',
+              'Data corroborates the claim.',
+            ],
+            ['Pragmatic', 'adj', 'عملي', 'Take a pragmatic approach.'],
+            ['Scrutinize', 'verb', 'يفحص بدقة', 'Scrutinize every source.'],
+            [
+              'Symbiosis',
+              'nature noun',
+              'تكافل حيوي',
+              'Mutual symbiosis benefits both.',
+            ],
+            ['Endemic', 'nature adj', 'متوطن', 'Endemic species face risks.'],
+            [
+              'Resilience',
+              'nature noun',
+              'مرونة بيئية',
+              'Ecological resilience matters.',
+            ],
+            [
+              'Biomass',
+              'nature noun',
+              'كتلة حيوية',
+              'Forest biomass stores carbon.',
+            ],
+          ],
+          listening: {
+            title: 'Nuance and Persuasion',
+            text: 'Rarely do speakers achieve lasting persuasion through volume alone. Clarity, subtle nuance, and disciplined timing carry far greater weight. In technical debates, an articulate speaker can substantiate a nuanced position without sounding defensive, allowing the evidence to speak for itself.',
+            questions: [
+              {
+                q: 'Greater weight?',
+                options: ['Clarity & nuance', 'Volume', 'Slogans'],
+                answer: 0,
+                exp: 'Clarity, nuance, and timing.',
+              },
+              {
+                q: 'Support position?',
+                options: ['Evidence', 'Silence', 'Claims'],
+                answer: 0,
+                exp: 'substantiate.',
+              },
+              {
+                q: 'Tone?',
+                options: ['Articulate', 'Aggressive', 'Dismissive'],
+                answer: 0,
+                exp: 'articulate.',
+              },
+              {
+                q: 'Argument stands by?',
+                options: ['Evidence', 'Interrupting', 'Avoiding data'],
+                answer: 0,
+                exp: 'evidence.',
+              },
+              {
+                q: 'Context?',
+                options: ['Technical debates', 'Sports', 'Weather'],
+                answer: 0,
+                exp: 'technical debates.',
+              },
+            ],
+          },
+          speaking: [
+            {
+              prompt: 'تأكيد متقدم',
+              starter: 'Try: Not only does...',
+              target: 'Not only does this save time, it builds depth.',
+            },
+            {
+              prompt: 'توصية رسمية',
+              starter: 'Try: I recommend that...',
+              target: 'I recommend that we review the draft.',
+            },
+          ],
+          quiz: [
+            {
+              q: 'Not only ___ the exam, she topped.',
+              options: ['she passed', 'did she pass', 'passed she'],
+              answer: 1,
+              exp: 'Inversion.',
+            },
+            {
+              q: "Which means 'غامض'?",
+              options: ['Ambiguous', 'Obvious', 'Brief'],
+              answer: 0,
+              exp: 'Ambiguous.',
+            },
+            {
+              q: 'What matters most ___ consistency.',
+              options: ['are', 'is', 'were'],
+              answer: 1,
+              exp: 'مفرد.',
+            },
+            {
+              q: 'Rarely ___ such clarity.',
+              options: ['I have heard', 'have I heard', 'I heard'],
+              answer: 1,
+              exp: 'قلب المساعد.',
+            },
+            {
+              q: 'They insisted that he ___ on time.',
+              options: ['be', 'is', 'was'],
+              answer: 0,
+              exp: 'Subjunctive.',
+            },
+            {
+              q: '___ the notes, she answered.',
+              options: ['Having reviewed', 'Reviewed', 'Review'],
+              answer: 0,
+              exp: 'Participle.',
+            },
+            {
+              q: "Which means 'يؤكد بدليل'?",
+              options: ['Corroborate', 'Conceal', 'Hinder'],
+              answer: 0,
+              exp: 'Corroborate.',
+            },
+            {
+              q: "Which means 'يفحص بدقة'?",
+              options: ['Scrutinize', 'Ignore', 'Assume'],
+              answer: 0,
+              exp: 'Scrutinize.',
+            },
+          ],
+        },
+      ];
+
+      const STORAGE_KEY = 'eng_ladder_mega_v10';
+      let state = loadState();
+      let currentTab = 'cheatsheet';
+      let ruleGroup = 'basic';
+      let vocabFilter = '';
+      let vocabPos = 'all';
+      let showTranscript = false;
+      let listeningAnswers = {};
+      let speechResults = {};
+      let selectedAnswers = {};
+      let submittedQuiz = false;
+      let lastQuizResult = null;
+      let copiedKey = null;
+
+      function loadState() {
+        try {
+          const s = JSON.parse(localStorage.getItem(STORAGE_KEY));
+          if (s && Array.isArray(s.unlocked)) return s;
+        } catch {}
+        return { activeLevel: 0, unlocked: [0], scores: {} };
+      }
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function speak(text, rate = 1) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      }
+
+      function copyText(key, text) {
+        if (navigator.clipboard)
+          navigator.clipboard.writeText(text).catch(() => {});
+        copiedKey = key;
+        renderContent();
+        setTimeout(() => {
+          if (copiedKey === key) {
+            copiedKey = null;
+            renderContent();
+          }
+        }, 1300);
+      }
+
+      function switchTab(tab) {
+        currentTab = tab;
+        document
+          .querySelectorAll('.tabs button')
+          .forEach((b) => b.classList.remove('active'));
+        document.getElementById(`tab-${tab}`).classList.add('active');
+        renderContent();
+      }
+
+      function selectLevel(idx) {
+        if (!state.unlocked.includes(idx)) return;
+        state.activeLevel = idx;
+        if (idx <= 1) ruleGroup = 'basic';
+        else if (idx <= 3) ruleGroup = 'mid';
+        else ruleGroup = 'adv';
+        selectedAnswers = {};
+        submittedQuiz = false;
+        lastQuizResult = null;
+        vocabFilter = '';
+        vocabPos = 'all';
+        showTranscript = false;
+        listeningAnswers = {};
+        saveState();
+        renderAll();
+      }
+
+      function resetProgress() {
+        localStorage.removeItem(STORAGE_KEY);
+        state = { activeLevel: 0, unlocked: [0], scores: {} };
+        selectedAnswers = {};
+        submittedQuiz = false;
+        lastQuizResult = null;
+        renderAll();
+      }
+
+      function startSpeechCheck(idx, target) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          speechResults[idx] =
+            'متصفحك لا يدعم التعرف الصوتي المباشر؛ استخدم زر الاستماع للمقارنة.';
+          renderContent();
+          return;
+        }
+        const rec = new SR();
+        rec.lang = 'en-US';
+        speechResults[idx] = 'جاري الاستماع...';
+        renderContent();
+        rec.onresult = (e) => {
+          const heard = e.results[0][0].transcript;
+          const tWords = target
+            .toLowerCase()
+            .replace(/[^a-z\s]/g, '')
+            .split(/\s+/);
+          const hClean = heard.toLowerCase().replace(/[^a-z\s]/g, '');
+          const ratio = Math.round(
+            (tWords.filter((w) => hClean.includes(w)).length / tWords.length) *
+              100
+          );
+          speechResults[idx] = `سمعتك: "${heard}" — تطابق: ${ratio}%`;
+          renderContent();
+        };
+        rec.onerror = () => {
+          speechResults[idx] = 'حاول مرة أخرى.';
+          renderContent();
+        };
+        rec.start();
+      }
+
+      function renderLevelsBar() {
+        const bar = document.getElementById('levelsBar');
+        bar.innerHTML = '';
+        LEVELS.forEach((lvl, idx) => {
+          const isUnlocked = state.unlocked.includes(idx);
+          const isActive = state.activeLevel === idx;
+          const score = state.scores[lvl.id];
+          const passed = typeof score === 'number' && score >= 70;
+          const card = document.createElement('button');
+          card.className = `level-card ${isActive ? 'active' : ''} ${
+            !isUnlocked ? 'locked' : ''
+          } ${passed ? 'completed' : ''}`;
+          card.disabled = !isUnlocked;
+          card.onclick = () => selectLevel(idx);
+          card.innerHTML = `
+          <div class="level-top">
+            <span class="level-code">${lvl.id}</span>
+            <span class="badge ${
+              !isUnlocked ? 'lock' : passed ? 'ok' : 'open'
+            }">${
+            !isUnlocked ? 'مغلق 🔒' : passed ? `✓ ${score}%` : 'متاح'
+          }</span>
+          </div>
+          <span class="level-name">${lvl.title.split(' - ')[1] || ''}</span>
+        `;
+          bar.appendChild(card);
+        });
+      }
+
+      function renderContent() {
+        const area = document.getElementById('contentArea');
+        const lvl = LEVELS[state.activeLevel];
+
+        if (currentTab === 'cheatsheet') {
+          const rules = RULE_GROUPS[ruleGroup];
+          area.innerHTML = `
+          <div class="fade-in">
+            <h3 class="sub-title" style="margin-top:0">🧩 مربعات تريكات سريعة</h3>
+            <div class="grid-2" style="margin-bottom:20px">
+              ${MINI_TRICKS.map(
+                (t) =>
+                  `<div class="mini-trick"><h4>${t.title}</h4><p>${t.desc}</p><code>${t.ex}</code></div>`
+              ).join('')}
+            </div>
+
+            <h2 class="section-title">⚡ مراجعة قواعد متدرجة (حسب مستواك)</h2>
+            <div class="controls-row">
+              <button class="chip ${
+                ruleGroup === 'basic' ? 'active' : ''
+              }" onclick="ruleGroup='basic';renderContent()">A1–A2 (أساسيات)</button>
+              <button class="chip ${
+                ruleGroup === 'mid' ? 'active' : ''
+              }" onclick="ruleGroup='mid';renderContent()">B1–B2 (متوسط)</button>
+              <button class="chip ${
+                ruleGroup === 'adv' ? 'active' : ''
+              }" onclick="ruleGroup='adv';renderContent()">C1 (متقدم)</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>القاعدة</th><th>الاستخدام</th><th>مثال</th><th>الغلط الشائع</th></tr></thead>
+                <tbody>${rules
+                  .map(
+                    (r) =>
+                      `<tr><td><strong>${r.rule}</strong></td><td>${r.use}</td><td class="ltr-code">${r.example}</td><td class="trap">${r.trap}</td></tr>`
+                  )
+                  .join('')}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+        } else if (currentTab === 'grammar') {
+          area.innerHTML = `
+          <div class="fade-in">
+            <section class="templates-panel">
+              <h3 class="section-title" style="margin-bottom:4px">💬 قوالب جاهزة لمستوى ${
+                lvl.id
+              } (${lvl.templates.length} قالب)</h3>
+              <div class="template-grid">
+                ${lvl.templates
+                  .map((t, i) => {
+                    const k = `${lvl.id}-${i}`;
+                    return `
+                    <div class="template-card">
+                      <div class="template-phrase">${t[0]}</div>
+                      <div class="template-ar">${t[1]}</div>
+                      <div class="template-actions">
+                        <button class="btn-speak" onclick="speak('${t[0].replace(
+                          /'/g,
+                          "\\'"
+                        )}')">🔊 اسمع</button>
+                        <button class="btn-speak" onclick="copyText('${k}', '${t[0].replace(
+                      /'/g,
+                      "\\'"
+                    )}')">${copiedKey === k ? '✓ تم' : '📋 نسخ'}</button>
+                      </div>
+                    </div>
+                  `;
+                  })
+                  .join('')}
+              </div>
+            </section>
+
+            <h2 class="section-title">📘 ${lvl.title} — القواعد</h2>
+            ${lvl.grammar
+              .map(
+                (g) => `
+              <div class="grammar-box">
+                <h3>${g.rule}</h3><p>${g.desc}</p>
+                <div class="formula">Formula: ${g.formula}</div>
+                <div class="grammar-meta">⚠️ تنبيه: ${g.trap}</div>
+                <div class="example">${g.example}</div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+        } else if (currentTab === 'vocab') {
+          const list = lvl.vocab.filter(
+            (v) =>
+              (vocabPos === 'all' ||
+                (vocabPos === 'nature'
+                  ? v[1].includes('nature')
+                  : v[1].includes(vocabPos))) &&
+              (v[0].toLowerCase().includes(vocabFilter.toLowerCase()) ||
+                v[2].includes(vocabFilter))
+          );
+          const labels = {
+            all: 'الكل',
+            noun: 'noun',
+            verb: 'verb',
+            adj: 'adj',
+            nature: '🌿 حيوانات وطبيعة',
+          };
+          area.innerHTML = `
+          <div class="fade-in">
+            <h2 class="section-title">🗂️ ${lvl.title} — الكلمات (${
+            list.length
+          } / ${lvl.vocab.length})</h2>
+            <div class="controls-row">
+              <input class="search-box" placeholder="ابحث عن كلمة..." value="${vocabFilter}" oninput="vocabFilter=this.value;renderContent()" />
+              ${['all', 'noun', 'verb', 'adj', 'nature']
+                .map(
+                  (p) =>
+                    `<button class="chip ${
+                      vocabPos === p ? 'active' : ''
+                    }" onclick="vocabPos='${p}';renderContent()">${
+                      labels[p]
+                    }</button>`
+                )
+                .join('')}
+            </div>
+            <div class="vocab-grid">
+              ${list
+                .map((v) => {
+                  const isNature = v[1].includes('nature');
+                  return `
+                  <div class="vocab-card ${isNature ? 'nature-card' : ''}">
+                    <div class="vocab-top"><span class="vocab-word">${
+                      v[0]
+                    }</span><button class="btn-speak" onclick="speak('${v[0].replace(
+                    /'/g,
+                    "\\'"
+                  )}')">🔊</button></div>
+                    <div class="vocab-pos">${v[1]}</div>
+                    <div class="vocab-meaning">${v[2]}</div>
+                    <div class="vocab-example">${v[3]}</div>
+                  </div>
+                `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+        } else if (currentTab === 'listening') {
+          const L = lvl.listening;
+          area.innerHTML = `
+          <div class="fade-in">
+            <h2 class="section-title">🎧 ${lvl.title} — ${L.title}</h2>
+            <div class="audio-panel">
+              <div class="controls-row">
+                <button class="btn-primary" onclick="speak('${L.text.replace(
+                  /'/g,
+                  "\\'"
+                )}', 1)">▶ طبيعي</button>
+                <button onclick="speak('${L.text.replace(
+                  /'/g,
+                  "\\'"
+                )}', 0.75)">🐢 بطيء</button>
+                <button onclick="showTranscript=!showTranscript;renderContent()">${
+                  showTranscript ? 'إخفاء النص' : 'إظهار النص'
+                }</button>
+              </div>
+              ${
+                showTranscript
+                  ? `<div class="transcript">${L.text}</div>`
+                  : `<p style="color:var(--muted)">اسمع الفقرة ثم أجب عن الأسئلة الخمسة.</p>`
+              }
+            </div>
+            ${L.questions
+              .map((qItem, qIdx) => {
+                const chosen = listeningAnswers[qIdx];
+                const ok = chosen === qItem.answer;
+                return `
+                <div class="quiz-q">
+                  <div class="quiz-q-title">${qIdx + 1}. ${qItem.q}</div>
+                  <div class="options">${qItem.options
+                    .map(
+                      (o, i) =>
+                        `<button class="option-btn ${
+                          chosen === i ? 'selected' : ''
+                        }" onclick="listeningAnswers[${qIdx}]=${i};renderContent()">${o}</button>`
+                    )
+                    .join('')}</div>
+                  ${
+                    chosen !== undefined
+                      ? `<div class="explain ${ok ? 'ok' : 'bad'}">${
+                          ok
+                            ? '✅ صح — '
+                            : '❌ الصح: ' + qItem.options[qItem.answer] + ' — '
+                        }${qItem.exp}</div>`
+                      : ''
+                  }
+                </div>
+              `;
+              })
+              .join('')}
+          </div>
+        `;
+        } else if (currentTab === 'speaking') {
+          area.innerHTML = `
+          <div class="fade-in">
+            <h2 class="section-title">🎙️ ${lvl.title} — Speaking Lab</h2>
+            ${lvl.speaking
+              .map(
+                (s, i) => `
+              <div class="speaking-card">
+                <strong>${i + 1}. ${s.prompt}</strong>
+                <div class="starter">${s.starter}</div>
+                <div class="example">${s.target}</div>
+                <div class="controls-row" style="margin-top:10px;margin-bottom:0">
+                  <button class="btn-speak" onclick="speak('${s.target.replace(
+                    /'/g,
+                    "\\'"
+                  )}')">🔊 اسمع</button>
+                  <button class="btn-mic" onclick="startSpeechCheck(${i}, '${s.target.replace(
+                  /'/g,
+                  "\\'"
+                )}')">🎤 جرّب نطقك</button>
+                </div>
+                ${
+                  speechResults[i]
+                    ? `<div class="speech-out">${speechResults[i]}</div>`
+                    : ''
+                }
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+        } else {
+          area.innerHTML = `
+          <div class="fade-in">
+            <h2 class="section-title">📝 ${lvl.title} — الاختبار (${
+            lvl.quiz.length
+          } أسئلة)</h2>
+            ${lvl.quiz
+              .map((item, qIdx) => {
+                const u = selectedAnswers[qIdx];
+                const ok = u === item.answer;
+                return `
+                <div class="quiz-q">
+                  <div class="quiz-q-title">${qIdx + 1}. ${item.q}</div>
+                  <div class="options">${item.options
+                    .map(
+                      (o, oIdx) =>
+                        `<button class="option-btn ${
+                          u === oIdx ? 'selected' : ''
+                        }" onclick="selectedAnswers[${qIdx}]=${oIdx};submittedQuiz=false;renderContent()">${o}</button>`
+                    )
+                    .join('')}</div>
+                  ${
+                    submittedQuiz
+                      ? `<div class="explain ${ok ? 'ok' : 'bad'}">${
+                          ok
+                            ? '✅ صح — '
+                            : '❌ الصح: ' + item.options[item.answer] + ' — '
+                        }${item.exp}</div>`
+                      : ''
+                  }
+                </div>
+              `;
+              })
+              .join('')}
+            <button class="btn-primary" onclick="submitQuiz()">تسليم الاختبار</button>
+            ${
+              lastQuizResult
+                ? `<div class="result-banner ${
+                    lastQuizResult.passed ? 'result-pass' : 'result-fail'
+                  }">${lastQuizResult.message}</div>`
+                : ''
+            }
+          </div>
+        `;
+        }
+      }
+
+      function submitQuiz() {
+        const lvl = LEVELS[state.activeLevel];
+        let correct = 0;
+        lvl.quiz.forEach((it, i) => {
+          if (selectedAnswers[i] === it.answer) correct++;
+        });
+        const score = Math.round((correct / lvl.quiz.length) * 100);
+        state.scores[lvl.id] = score;
+        submittedQuiz = true;
+        const passed = score >= 70;
+        let msg = `درجتك: ${score}% (${correct}/${lvl.quiz.length}). `;
+        if (passed) {
+          const next = state.activeLevel + 1;
+          if (next < LEVELS.length && !state.unlocked.includes(next)) {
+            state.unlocked.push(next);
+            msg += `تم فتح ${LEVELS[next].id}.`;
+          } else msg += 'أحسنت!';
+        } else msg += 'تحتاج 70% لفتح المستوى التالي.';
+        lastQuizResult = { passed, message: msg };
+        saveState();
+        renderAll();
+      }
+
+      function renderSummary() {
+        const done = LEVELS.filter(
+          (l) => (state.scores[l.id] || 0) >= 70
+        ).length;
+        const pct = Math.round((done / LEVELS.length) * 100);
+        document.getElementById(
+          'progressSummary'
+        ).textContent = `المستويات المكتملة: ${done} من ${
+          LEVELS.length
+        } • الحالي: ${LEVELS[state.activeLevel].id}`;
+        document.getElementById('progressPercent').textContent = `${pct}%`;
+        document.getElementById('progressFill').style.width = `${pct}%`;
+      }
+
+      function renderAll() {
+        renderSummary();
+        renderLevelsBar();
+        renderContent();
+      }
+      renderAll();
+    </script>
+  </body>
+</html>
